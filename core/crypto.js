@@ -41,7 +41,10 @@ export const sha256 = async (data) =>
 
 export const hashObject = async (object) => toBase64Url(await sha256(canonical(object)));
 
-export const createKeyPair = () => subtle.generateKey(EC, false, ['sign', 'verify']);
+export const createKeyPair = (extractable = false) => subtle.generateKey(EC, extractable, ['sign', 'verify']);
+
+export const exportPrivateKey = async (key) => new Uint8Array(await subtle.exportKey('pkcs8', key));
+export const importPrivateKey = (pkcs8) => subtle.importKey('pkcs8', pkcs8, EC, false, ['sign']);
 
 export const exportPublicKey = async (key) => toBase64Url(await subtle.exportKey('spki', key));
 
@@ -60,16 +63,11 @@ export async function verifyObject(publicKey, object, signature) {
 
 export const verifyBytes = (publicKey, signature, data) => subtle.verify(ECDSA, publicKey, signature, data);
 
-export const createHmacKey = () => subtle.generateKey({ name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+export const importHmacKey = (raw) => subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
 
 export const hmac = async (key, text) => toBase64Url(await subtle.sign('HMAC', key, utf8(text)));
 
-export async function hashPin(pin, salt) {
-  const key = await subtle.importKey('raw', utf8(pin), 'PBKDF2', false, ['deriveBits']);
-  const bits = await subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: utf8(salt), iterations: 210_000 }, key, 256);
-  return toBase64Url(bits);
-}
+export const hashText = async (text) => toBase64Url(await sha256(String(text)));
 
 export function sameText(a, b) {
   if (a.length !== b.length) return false;
