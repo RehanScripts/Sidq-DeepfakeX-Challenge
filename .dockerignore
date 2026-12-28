@@ -1,0 +1,9 @@
+.git
+.github
+trial
+test
+docs
+node_modules
+*.db*
+.env
+secrets

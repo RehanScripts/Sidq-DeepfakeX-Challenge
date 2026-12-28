@@ -1,0 +1,31 @@
+# Sidq behind Caddy, which gets and renews the HTTPS certificate.
+# Before the first start, follow docs/DEPLOY.md.
+services:
+  sidq:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SIDQ_ORIGIN: https://${SIDQ_DOMAIN:?set SIDQ_DOMAIN in .env}
+      SIDQ_CATALOG: /config/catalog.json
+      SIDQ_MASTER_KEY_FILE: /run/secrets/master-key
+      SIDQ_TRUST_PROXY: "1"
+      IDENTITY_PROVIDER: ${IDENTITY_PROVIDER:-uaepass-staging}
+      IDENTITY_CLIENT_ID: ${IDENTITY_CLIENT_ID:?set IDENTITY_CLIENT_ID in .env}
+      IDENTITY_CLIENT_SECRET_FILE: /run/secrets/identity-client-secret
+    secrets: [master-key, identity-client-secret]
+    volumes:
+      - data:/data
+      - ./config/catalog.json:/config/catalog.json:ro
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${SIDQ_DOMAIN} --to sidq:3000
+    volumes: ["caddy:/data"]
+secrets:
+  master-key: { file: ./secrets/master-key }
+  identity-client-secret: { file: ./secrets/identity-client-secret }
+volumes: { data: {}, caddy: {} }
