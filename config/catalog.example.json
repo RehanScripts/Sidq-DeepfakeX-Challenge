@@ -1,0 +1,56 @@
+{
+  "orgs": {
+    "example-authority": {
+      "en": "Example Authority",
+      "ar": "الجهة النموذجية",
+      "hotline": "901",
+      "departments": {
+        "traffic": {
+          "en": "Traffic",
+          "ar": "المرور"
+        },
+        "ecrime": {
+          "en": "eCrime",
+          "ar": "الجرائم الإلكترونية"
+        },
+        "lost-found": {
+          "en": "Lost and Found",
+          "ar": "المفقودات"
+        }
+      },
+      "reasons": {
+        "accident-report": {
+          "en": "Accident report follow-up",
+          "ar": "متابعة بلاغ حادث"
+        },
+        "complaint-update": {
+          "en": "Update on your complaint",
+          "ar": "تحديث بشأن شكواك"
+        },
+        "item-found": {
+          "en": "Your lost item was found",
+          "ar": "تم العثور على غرضك المفقود"
+        },
+        "appointment": {
+          "en": "Your appointment",
+          "ar": "موعدك"
+        }
+      }
+    }
+  },
+  "channels": {
+    "phone": {
+      "en": "Phone call",
+      "ar": "مكالمة هاتفية"
+    },
+    "whatsapp": {
+      "en": "WhatsApp",
+      "ar": "واتساب"
+    },
+    "video": {
+      "en": "Video call",
+      "ar": "مكالمة فيديو"
+    }
+  },
+  "mainHotline": "901"
+}
